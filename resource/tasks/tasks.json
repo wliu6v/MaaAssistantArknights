@@ -817,6 +817,7 @@
             "CloseAnnos#next",
             "OfflineConfirm",
             "GameStartCheckResourceOCR",
+            "GameStartResourceUpdateConfirm",
             "GameStartUpdateOCR"
         ]
     },
@@ -870,11 +871,22 @@
         "postDelay": 5000,
         "next": ["#self", "StartUpThemes#next"]
     },
+    "GameStartResourceUpdateConfirm": {
+        "doc": "客户端资源包更新确认。右侧是确认，点下去才会开始下载",
+        "algorithm": "OcrDetect",
+        "text": ["需要更新后才能进行游戏", "建议使用WIFI网络下载新版本"],
+        "roi": [220, 270, 880, 110],
+        "action": "ClickRect",
+        "specificRect": [808, 460, 70, 60],
+        "postDelay": 2000,
+        "maxTimes": 5,
+        "next": ["GameStartUpdateOCR", "StartUpThemes#next"]
+    },
     "GameStartUpdateOCR": {
         "doc": "开始唤醒时遇到更新下载",
         "algorithm": "OcrDetect",
-        "text": ["正在释放神经递质", "MB"],
-        "roi": [340, 620, 600, 80],
+        "text": ["正在释放神经递质", "正在获取更新", "正在下载", "MB"],
+        "roi": [300, 600, 680, 110],
         "postDelay": 5000,
         "next": ["#self", "StartUpThemes#next"]
     },
